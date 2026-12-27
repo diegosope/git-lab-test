@@ -26,6 +26,9 @@ public static class W {
  [StructLayout(LayoutKind.Sequential, CharSet=CharSet.Unicode)] public struct DM { [MarshalAs(UnmanagedType.ByValTStr,SizeConst=32)] public string n; public short sv,dv,sz,ex; public int f; public int px,py,o,fo; public short c,d,y,tt,co; [MarshalAs(UnmanagedType.ByValTStr,SizeConst=32)] public string fn; public short lp; public int bpp,w,h,fl,fr,a,b,c2,d2,e2,f2,g2,h2; }
  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern bool EnumDisplaySettings(string d, int m, ref DM v);
  [DllImport("user32.dll", CharSet=CharSet.Unicode)] public static extern int ChangeDisplaySettings(ref DM v, int f);
+ public static string Big(){ string o=""; DM best=new DM(); int bw=0;
+  for(int i=0;;i++){ DM d=new DM(); d.sz=(short)Marshal.SizeOf(typeof(DM)); if(!EnumDisplaySettings(null,i,ref d)){ o+="modes "+i+" size "+d.sz+"; "; break; } if(d.w*d.h>bw){bw=d.w*d.h;best=d;} }
+  if(bw>0){ o+="best "+best.w+"x"+best.h+" result "+ChangeDisplaySettings(ref best,0); } return o; }
  public static string T(IntPtr h){ var s=new StringBuilder(600); GetWindowText(h,s,600); return s.ToString(); }
  public static string C(IntPtr h){ var s=new StringBuilder(200); GetClassName(h,s,200); return s.ToString(); }
  public static List<IntPtr> Top(){ var l=new List<IntPtr>(); EnumWindows((h,x)=>{l.Add(h);return true;},IntPtr.Zero); return l; }
@@ -34,10 +37,8 @@ public static class W {
 '@
 [void][W]::SetProcessDpiAwarenessContext([IntPtr]-4)
 # Bigger screen and 200 % scaling, so the window has enough pixels for print
-$d=New-Object W+DM; $d.sz=[Runtime.InteropServices.Marshal]::SizeOf($d)
-$best=$null; $i=0; while([W]::EnumDisplaySettings($null,$i,[ref]$d)){ if($d.w -ge 1600 -and (!$best -or $d.w*$d.h -gt $best.w*$best.h)){$best=$d}; $i++ }
-"modes: $i, best: $($best.w)x$($best.h)"
-if($best){ "resolution change: " + [W]::ChangeDisplaySettings([ref]$best,0) }
+[W]::Big()
+"screen: $([Windows.Forms.SystemInformation]::PrimaryMonitorSize)"
 "scaling: " + [W]::SystemParametersInfo(0x9F,[int]$env:ESCALA,[IntPtr]::Zero,1)
 [void][W]::SystemParametersInfo(0x14,0,[Runtime.InteropServices.Marshal]::StringToHGlobalUni(''),1)
 [void][W]::SetSysColors(1,@(1),@(0xFFFFFF)); Start-Sleep 3
@@ -49,6 +50,7 @@ $h=(Get-FileHash $exe).Hash.ToLower(); "sha256: $h  published: $($a.digest)"; if
 $s=Get-AuthenticodeSignature $exe; "signature: $($s.Status) $($s.SignerCertificate.Subject)"; if($s.Status -ne 'Valid'){throw 'signature'}
 # This throwaway machine comes with Git: remove it to see what a new user sees
 $u='C:\Program Files\Git\unins000.exe'; if(Test-Path $u){ Start-Process $u '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait; Start-Sleep 8 }
+if(Test-Path 'C:\Program Files\Git'){ "left over: " + ((gci 'C:\Program Files\Git' -Name) -join ', '); Remove-Item 'C:\Program Files\Git' -Recurse -Force }
 "Git present after removal: $(Test-Path 'C:\Program Files\Git\bin\git.exe')"
 Start-Process $exe
 function Win { [W]::Top() | ? { [W]::C($_) -eq 'TWizardForm' -and [W]::IsWindowVisible($_) } | select -First 1 }
@@ -66,7 +68,7 @@ function Shot($n){
   "@@IMG $n"; $x=[Convert]::ToBase64String([IO.File]::ReadAllBytes($f)); for($q=0;$q -lt $x.Length;$q+=3000){$x.Substring($q,[Math]::Min(3000,$x.Length-$q))}; "@@END $n" }
 $hecho=0
 foreach($k in 1..14){
-  Start-Sleep 1; $kids=Vis; "--- page $k : $(Page)"
+  Start-Sleep 1; [W]::Top() | ? {[W]::IsWindowVisible($_) -and [W]::C($_) -eq '#32770'} | % { "DIALOG: $([W]::T($_)) | " + (([W]::Kids($_) | % {[W]::T($_)}) -join ' | ') }; $kids=Vis; "--- page $k : $(Page)"
   $combo=$kids | ? {[W]::C($_) -match 'ComboBox'} | select -First 1
   if($combo -and [int][W]::SendMessage($combo,0x146,[IntPtr]::Zero,[IntPtr]::Zero) -gt 5 -and $hecho -eq 0){
     $ix=[W]::SendStr($combo,0x14C,[IntPtr]-1,'Use the Nano editor by default'); [void][W]::SendMessage($combo,0x14E,$ix,[IntPtr]::Zero)
