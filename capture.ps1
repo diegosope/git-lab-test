@@ -52,6 +52,8 @@ $s=Get-AuthenticodeSignature $exe; "signature: $($s.Status) $($s.SignerCertifica
 $u='C:\Program Files\Git\unins000.exe'; if(Test-Path $u){ Start-Process $u '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait; Start-Sleep 8 }
 if(Test-Path 'C:\Program Files\Git'){ "left over: " + ((gci 'C:\Program Files\Git' -Name) -join ', '); Remove-Item 'C:\Program Files\Git' -Recurse -Force }
 "Git present after removal: $(Test-Path 'C:\Program Files\Git\bin\git.exe')"
+# Plain white window behind the installer
+$f=New-Object Windows.Forms.Form; $f.FormBorderStyle='None'; $f.BackColor='White'; $f.StartPosition='Manual'; $f.Bounds=[Windows.Forms.SystemInformation]::VirtualScreen; $f.ShowInTaskbar=$false; $f.Show(); [Windows.Forms.Application]::DoEvents()
 Start-Process $exe
 function Win { [W]::Top() | ? { [W]::C($_) -eq 'TWizardForm' -and [W]::IsWindowVisible($_) } | select -First 1 }
 $w=$null; foreach($k in 1..60){ Start-Sleep 1; $w=Win; if($w){break} }
@@ -61,7 +63,7 @@ function Vis { [W]::Kids($w) | ? { [W]::IsWindowVisible($_) } }
 function Btn($t){ Vis | ? { [W]::C($_) -match 'Button' -and ([W]::T($_) -replace '&','') -match $t } | select -First 1 }
 function Page { (Vis | % { [W]::T($_) } | ? { $_ }) -join ' | ' }
 function Shot($n){
-  [void][W]::SetWindowPos($w,[IntPtr]-1,60,40,0,0,1); [void][W]::SetForegroundWindow($w); [void][W]::SetCursorPos(5,5); Start-Sleep 2
+  [void][W]::SetWindowPos($w,[IntPtr]-1,60,40,0,0,1); [void][W]::SetWindowPos($f.Handle,[IntPtr]-1,0,0,0,0,0x13); [Windows.Forms.Application]::DoEvents(); [void][W]::SetWindowPos($w,[IntPtr]-1,60,40,0,0,1); [void][W]::SetForegroundWindow($w); [void][W]::SetCursorPos(5,5); 1..10 | % { Start-Sleep -Milliseconds 200; [Windows.Forms.Application]::DoEvents() }
   $r=New-Object W+R; [void][W]::DwmGetWindowAttribute($w,9,[ref]$r,16)
   $b=New-Object Drawing.Bitmap ($r.Rr-$r.L),($r.B-$r.T); $g=[Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($r.L,$r.T,0,0,$b.Size)
   $f="C:\setup\$n.png"; $b.Save($f,[Drawing.Imaging.ImageFormat]::Png); "shot $n $($b.Width)x$($b.Height)"
@@ -78,7 +80,7 @@ foreach($k in 1..14){
   $r2=$kids | ? {[W]::T($_) -match '^&?Checkout as-is, commit Unix'} | select -First 1
   if($r2){ [void][W]::PostMessage($r2,0xF5,[IntPtr]::Zero,[IntPtr]::Zero); Shot 'win-03-line-endings'; $hecho=3; break }
   if(Btn '^Install$'){ 'Install button reached: stop'; break }
-  $n=Btn '^Next'; if(!$n){ 'no Next button'; Shot "problem-$k"; break }
+  [Windows.Forms.Application]::DoEvents(); $n=Btn '^Next'; if(!$n){ 'no Next button'; Shot "problem-$k"; break }
   [void][W]::PostMessage($n,0xF5,[IntPtr]::Zero,[IntPtr]::Zero)
 }
 $c=Btn '^Cancel'; if($c){ [void][W]::PostMessage($c,0xF5,[IntPtr]::Zero,[IntPtr]::Zero); Start-Sleep 2; [Windows.Forms.SendKeys]::SendWait('%y'); Start-Sleep 3 }
