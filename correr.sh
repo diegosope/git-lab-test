@@ -14,5 +14,5 @@ F(){ if [ "$V" = win-notepad ]; then sed 's/$/\r/' > "$2"; else cat > "$2"; fi; 
 { . "$AQUI/pasos.sh"; } > "$RUNNER_TEMP_U/$V.txt" 2>&1
 echo "@@SISTEMA $V $(uname -s) $(git --version)"
 echo "@@INICIO $V"; gzip -c "$RUNNER_TEMP_U/$V.txt" | base64 | tr -d '\r\n' | fold -w 3000; echo; echo "@@TERMINA $V"
-# What happens without a name and an email; and what ORIG_HEAD points to after a fast-forward
+# What happens without a name and an email
 ( export HOME="$(mktemp -d)" GIT_CONFIG_NOSYSTEM=1; cd "$HOME"; git init -q .; echo a > a; git add a; git commit -m A 2>&1 | grep -E 'Committer|unknown|automatically' | sed "s/^/@@NAME $V /" )
