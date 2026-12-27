@@ -14,5 +14,5 @@ F(){ if [ "$V" = win-notepad ]; then sed 's/$/\r/' > "$2"; else cat > "$2"; fi; 
 { . "$AQUI/pasos.sh"; } > "$RUNNER_TEMP_U/$V.txt" 2>&1
 echo "@@SISTEMA $V $(uname -s) $(git --version)"
 echo "@@INICIO $V"; gzip -c "$RUNNER_TEMP_U/$V.txt" | base64 | tr -d '\r\n' | fold -w 3000; echo; echo "@@TERMINA $V"
-# Two branch names that differ only in case
-D="$HOME/case"; git init -q "$D"; cd "$D"; git config user.name M; git config user.email m@example.com; echo a > a; git add a; git commit -qm A; git branch autumn; echo "@@MAYUS $V $(git branch Autumn 2>&1 | head -1) rc=$? | $(git branch | tr '\n' ' ')"
+# What happens without a name and an email; and what ORIG_HEAD points to after a fast-forward
+( export HOME="$(mktemp -d)" GIT_CONFIG_NOSYSTEM=1; cd "$HOME"; git init -q .; echo a > a; git add a; git commit -m A 2>&1 | grep -E 'Committer|unknown|automatically' | sed "s/^/@@NAME $V /" )
