@@ -1,0 +1,17 @@
+name: Installer
+on:
+  push:
+    branches: [installer]
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ESCALA: "4"
+        run: ./capture.ps1
