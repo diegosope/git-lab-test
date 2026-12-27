@@ -1,0 +1,2 @@
+#!/bin/bash
+umask 0; export GIT_DIR=${GHSRV:-/srv/github}/maya-example/city-tours.git; git update-ref refs/pull/$1/head refs/heads/$2

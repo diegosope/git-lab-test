@@ -1400,3 +1400,227 @@ S 1170 1802354940 '' 'git status -sb'
 S 1171 1802355120 '' 'cd ~/git-lab'
 S 1172 1802355300 '' 'rm -rf ex6'
 S 1173 1802355480 '' ls
+S 1174 1802592180 '' 'cd ~/git-lab'
+S 1175 1802592360 '' 'git clone -q city-tours review'
+S 1176 1802592540 '' 'cd review'
+S 1177 1802592720 '' 'git switch -c updates'
+F 1178 tours/castle.txt <<'FIN'
+title: Castle and Gardens
+price: 23
+hours: 3
+FIN
+F 1179 tours/river.txt <<'FIN'
+title: River Cruise
+price: 25
+hours: 1
+FIN
+S 1180 1802593260 '' 'echo "Lost property: ask at the office." >> booking.txt'
+S 1181 1802593440 '' 'git add .'
+S 1182 1802593620 '' 'git commit -q -m "Updates"'
+S 1183 1802593800 '' 'git show --stat --oneline HEAD'
+S 1184 1802593980 '' 'git branch before-split'
+S 1185 1802594160 '' 'git reset HEAD~1'
+S 1186 1802594340 '' 'git status --short'
+S 1187 1802594520 '' 'git add tours/castle.txt'
+S 1188 1802594700 '' 'git commit -q -m "Raise the castle price to 23"'
+S 1189 1802594880 '' 'git add tours/river.txt'
+S 1190 1802595060 '' 'git commit -q -m "Add the river cruise"'
+S 1191 1802595240 '' 'git add booking.txt'
+S 1192 1802595420 '' 'git commit -q -m "Say where lost property is kept"'
+S 1193 1802595600 '' 'git log --oneline main..'
+S 1194 1802595780 '' 'git diff before-split'
+S 1195 1802595960 '' 'git branch -D before-split'
+S 1196 1802596140 '' 'git log --oneline main..updates'
+S 1197 1802596320 '' 'git diff --stat main...updates'
+S 1198 1802596500 '' 'cd ~/git-lab'
+S 1199 1802596680 '' 'rm -rf review'
+S 1200 1802596860 '' ls
+S 1201 1802597040 '' 'cd ~/git-lab/city-tours'
+S 1202 1802597220 '' 'git switch main'
+S 1203 1802597400 '' 'git pull'
+S 1204 1802597580 '' 'git status --short'
+S 1205 1802597760 '' 'git switch -c market'
+F 1206 booking.txt <<'FIN'
+City Tours: booking information
+
+Office
+  Phone: 555-0124
+  Open: Monday to Saturday, 9:00 to 18:00
+
+How to book
+  Call us or visit the office.
+  Market Tour: Saturdays only.
+  Groups of more than 10: book a week ahead.
+
+Payment
+  Cash or card, on the day of the tour.
+
+Cancellation
+  Free up to 48 hours before the tour.
+FIN
+F 1207 tours/market.txt <<'FIN'
+title: Market tour
+price: 12
+hours: 2
+start: Fountain Square
+FIN
+F 1208 tours/castle.txt <<'FIN'
+title: Castle and Gardens
+price: 20
+hours: 3
+FIN
+S 1209 1802598480 '' 'git status --short'
+S 1210 1802598660 '' 'git diff'
+S 1211 1802598840 '' 'cat tours/market.txt tours/old-town.txt'
+S 1212 1802599020 '' 'git restore tours/castle.txt'
+F 1213 tours/market.txt <<'FIN'
+title: Market tour
+price: 12
+hours: 2
+FIN
+S 1214 1802599380 '' 'git add tours/market.txt'
+S 1215 1802599560 '' 'git commit -q -m "Add the market tour"'
+K 1216 1802599740 's n y n' 'git add -p booking.txt'
+S 1217 1802599920 '' 'git diff --staged'
+S 1218 1802600100 '' 'git commit -q -m "Say that the market tour is on Saturdays"'
+S 1219 1802600280 '' 'git diff --stat'
+S 1220 1802600460 '' 'git restore booking.txt'
+S 1221 1802600640 '' 'git status --short'
+S 1222 1802600820 '' 'git log --oneline --no-decorate main..'
+S 1223 1802601000 '' 'git diff --stat main...'
+S 1224 1802601180 '' 'git push -u origin market'
+H 1225 1802601360 '' 'gh-pr 3 market'
+S 1226 1802601540 '' 'git fetch origin pull/3/head:pr-3'
+S 1227 1802601720 '' 'git log --oneline --no-decorate main..pr-3'
+S 1228 1802601900 '' 'git diff main...pr-3'
+S 1229 1802602080 '' 'git branch -D pr-3'
+F 1230 tours/market.txt <<'FIN'
+title: Market Tour
+price: 12
+hours: 2
+FIN
+S 1231 1802602440 '' 'git diff'
+S 1232 1802602620 '' 'git commit -q -a -m "Capitalize the market tour title"'
+S 1233 1802602800 '' 'git push'
+H 1234 1802602980 '' 'gh-merge 3 market "Add the market tour"'
+S 1235 1802603160 '' 'git switch main'
+S 1236 1802603340 '' 'git pull --prune'
+S 1237 1802603520 '' 'git branch -d market'
+S 1238 1802603700 '' 'git status -sb'
+S 1239 1802603880 '' 'git log --oneline --no-decorate --graph -6'
+S 1240 1802604060 '' 'cat tours/market.txt'
+S 1241 1802604240 '' 'git branch'
+S 1242 1802604420 '' 'cd ~/git-lab'
+S 1243 1802604600 '' 'git clone -q --bare city-tours gifts.git'
+S 1244 1802604780 '' 'git clone -q gifts.git ex3'
+S 1245 1802604960 '' 'cd ex3'
+S 1246 1802605140 '' 'echo "Gift cards: ask at the office." >> booking.txt'
+S 1247 1802605320 '' 'git commit -q -a -m "Offer gift cards"'
+S 1248 1802605500 '' 'echo "Gift cards are valid for a year." >> booking.txt'
+S 1249 1802605680 '' 'git commit -q -a -m "Say how long gift cards last"'
+S 1250 1802605860 '' 'git status -sb'
+S 1251 1802606040 '' 'cd ~/git-lab'
+S 1252 1802606220 '' 'git clone -q city-tours ex4'
+S 1253 1802606400 '' 'cd ex4'
+S 1254 1802606580 '' 'git switch -q -c parking'
+S 1255 1802606760 '' 'echo "Parking: Mill Street" > parking.txt'
+S 1256 1802606940 '' 'git add parking.txt'
+S 1257 1802607120 '' 'git commit -q -m "Add the parking"'
+S 1258 1802607300 '' 'echo "Free on Sundays" >> parking.txt'
+S 1259 1802607480 '' 'git commit -q -a -m "Oops, forgot Sundays"'
+S 1260 1802607660 '' 'git switch -q main'
+S 1261 1802607840 '' 'git branch merged'
+S 1262 1802608020 '' 'git branch squashed'
+S 1263 1802608200 '' 'mkdir ~/git-lab/ex5'
+S 1264 1802608380 '' 'cd ~/git-lab/ex5'
+S 1265 1802608560 '' 'git init -q .'
+F 1266 prices.txt <<'FIN'
+Old Town Walk: 18
+Harbor by Night: 20
+Castle and Gardens: 22
+Market Tour: 12
+Night Walk: 16
+River Cruise: 25
+FIN
+S 1267 1802608920 '' 'git add prices.txt'
+S 1268 1802609100 '' 'git commit -q -m "Add the price list"'
+S 1269 1802609280 '' 'git switch -q -c sort-prices'
+F 1270 prices.txt <<'FIN'
+Castle and Gardens: 22
+Harbor by Night: 20
+Market Tour: 12
+Night Walk: 19
+Old Town Walk: 18
+River Cruise: 25
+FIN
+S 1271 1802609640 '' 'git commit -q -a -m "Sort the price list by name"'
+S 1272 1802609820 '' 'cd ~/git-lab'
+S 1273 1802610000 '' 'git clone -q --bare city-tours harbor.git'
+S 1274 1802610180 '' 'git clone -q harbor.git leo'
+S 1275 1802610360 '' 'git clone -q harbor.git ex6'
+S 1276 1802610540 '' 'cd ex6'
+S 1277 1802610720 '' 'git switch -q -c harbor-hours'
+F 1278 tours/harbor.txt <<'FIN'
+title: Harbor by Night
+price: 20
+hours: 4
+FIN
+S 1279 1802611080 '' 'git commit -q -a -m "Make the harbor tour an hour longer"'
+S 1280 1802611260 '' 'git push -q -u origin harbor-hours'
+S 1281 1802611440 '' 'cd ../leo'
+F 1282 tours/harbor.txt <<'FIN'
+title: Harbor by Night
+price: 22
+hours: 3
+FIN
+S 1283 1802611800 '' 'git commit -q -a -m "Raise the harbor price to 22"'
+S 1284 1802611980 '' 'git push -q'
+S 1285 1802612160 '' 'cd ../ex6'
+S 1286 1802612340 '' 'cd ~/git-lab/ex3'
+S 1287 1802612520 '' 'git branch gift-cards'
+S 1288 1802612700 '' 'git reset --keep origin/main'
+S 1289 1802612880 '' 'git switch gift-cards'
+S 1290 1802613060 '' 'git log --oneline main..'
+S 1291 1802613240 '' 'git push -q -u origin gift-cards'
+S 1292 1802613420 '' 'git status -sb'
+S 1293 1802613600 '' 'git log --oneline origin/main..main'
+S 1294 1802613780 '' 'cd ~/git-lab'
+S 1295 1802613960 '' 'rm -rf ex3 gifts.git'
+S 1296 1802614140 '' 'cd ~/git-lab/ex4'
+S 1297 1802614320 '' 'git switch -q merged'
+S 1298 1802614500 '' 'git merge -q --no-ff --no-edit parking'
+S 1299 1802614680 '' 'git log --oneline --no-decorate --graph -3'
+S 1300 1802614860 '' 'git switch -q squashed'
+S 1301 1802615040 '' 'git merge --squash parking'
+S 1302 1802615220 '' 'git commit -q -m "Add the parking information"'
+S 1303 1802615400 '' 'git log --oneline --no-decorate -2'
+S 1304 1802615580 '' 'git diff merged squashed'
+S 1305 1802615760 '' 'git branch -d parking'
+S 1306 1802615940 '' 'git diff squashed parking'
+S 1307 1802616120 '' 'git branch -D parking'
+S 1308 1802616300 '' 'cd ~/git-lab'
+S 1309 1802616480 '' 'rm -rf ex4'
+S 1310 1802616660 '' 'cd ~/git-lab/ex5'
+S 1311 1802616840 '' 'git diff main...sort-prices'
+S 1312 1802617020 '' 'git show main:prices.txt | sort > ../before.txt'
+S 1313 1802617200 '' 'git show sort-prices:prices.txt | sort > ../after.txt'
+S 1314 1802617380 '' 'diff ../before.txt ../after.txt'
+S 1315 1802617560 '' 'cd ~/git-lab'
+S 1316 1802617740 '' 'rm -rf ex5'
+S 1317 1802617920 '' 'rm before.txt after.txt'
+S 1318 1802618100 '' 'cd ~/git-lab/ex6'
+S 1319 1802618280 '' 'git fetch -q'
+S 1320 1802618460 '' 'git merge origin/main'
+S 1321 1802618640 '' 'cat tours/harbor.txt'
+F 1322 tours/harbor.txt <<'FIN'
+title: Harbor by Night
+price: 22
+hours: 4
+FIN
+S 1323 1802619000 '' 'git add tours/harbor.txt'
+S 1324 1802619180 '' 'git commit -q --no-edit'
+S 1325 1802619360 '' 'git push -q'
+S 1326 1802619540 '' 'git diff origin/main...harbor-hours'
+S 1327 1802619720 '' 'cd ~/git-lab'
+S 1328 1802619900 '' 'rm -rf ex6 leo harbor.git'
+S 1329 1802620080 '' ls
