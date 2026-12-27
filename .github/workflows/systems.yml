@@ -1,4 +1,4 @@
-name: Probe
+name: Systems
 on:
   push:
     branches: [systems]
@@ -7,13 +7,24 @@ permissions:
 jobs:
   windows:
     runs-on: windows-latest
-    defaults: {run: {shell: bash}}
+    defaults:
+      run:
+        shell: bash
     steps:
+      - run: git config --system core.autocrlf || true
+      - run: git config --system --list | grep -v -i credential || true
+      - run: cat /etc/profile.d/aliases.sh || true
       - uses: actions/checkout@v7
-      - run: sed -i 's/\r$//' *.sh; bash probe.sh
+      - run: sed -i 's/\r$//' *.sh ghbin/*
+      - run: |
+          export RUNNER_TEMP_U=$(cygpath -u "$RUNNER_TEMP")
+          for v in win-ok win-notepad win-sin-ajuste; do bash correr.sh $v; done
   macos:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
-      - run: zsh -f probe.sh
-      - run: rm -rf h; PATH=/usr/bin:/bin zsh -f probe.sh
+      - run: |
+          export RUNNER_TEMP_U=$RUNNER_TEMP
+          sw_vers
+          zsh -f correr.sh mac-brew
+          PATH=/usr/bin:/bin zsh -f correr.sh mac-apple

@@ -1,0 +1,2 @@
+#!/bin/bash
+cat "$HOME/.ssh/id_ed25519.pub" >> ${GHSRV:-/srv/github}/keys

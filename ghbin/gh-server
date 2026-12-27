@@ -1,0 +1,8 @@
+#!/bin/bash
+S=${GHSRV:-/srv/github}; export GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=safe.directory GIT_CONFIG_VALUE_0='*'
+G=$(cat $S/bin 2>/dev/null); [ -n "$G" ] && PATH="$G:$PATH"
+if [ -z "$SSH_ORIGINAL_COMMAND" ]; then echo "Hi maya-example! You've successfully authenticated, but GitHub does not provide shell access." >&2; exit 1; fi
+set -- $SSH_ORIGINAL_COMMAND; o=$1; r=${2//\'/}; r=${r#/}; r=${r%.git}.git
+case $o in git-receive-pack|git-upload-pack) ;; *) exit 1;; esac
+[ -d "$S/$r" ] || { echo "ERROR: Repository not found." >&2; exit 1; }
+umask 0; exec git ${o#git-} "$S/$r"

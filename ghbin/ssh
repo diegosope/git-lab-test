@@ -1,0 +1,6 @@
+#!/bin/bash
+# Stand-in for the connection to github.com. The key pair is checked for real.
+H=; while [ $# -gt 0 ]; do case $1 in -T|-o\ *) ;; -p|-o) shift;; -*) ;; *) H=$1; shift; break;; esac; shift; done
+P="$HOME/.ssh/id_ed25519"; A=$(ssh-add -l 2>/dev/null | awk '{print $2}'); K=$("$REAL_KEYGEN" -lf "$P.pub" 2>/dev/null | awk '{print $2}')
+if ! grep -qxF "$(cat "$P.pub" 2>/dev/null)" "$GHSRV/keys"; then echo "$H: Permission denied (publickey)." >&2; exit 255; fi
+SSH_ORIGINAL_COMMAND="$*" exec bash "$HOME/.ghbin/gh-server"

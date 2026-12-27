@@ -11,6 +11,11 @@ S(){ reloj $2; echo "@@PASO $1"; eval "$4" 2>&1; echo "@@FIN $?"; }
 H(){ S "$@"; }
 K(){ reloj $2; echo "@@PASO $1"; printf '%s\n' "$3" | tr ' ' '\n' > "$HOME/.teclas"; eval "$4" < "$HOME/.teclas" 2>&1; echo "@@FIN $?"; }
 F(){ if [ "$V" = win-notepad ]; then sed 's/$/\r/' > "$2"; else cat > "$2"; fi; }
+# Keys are created with the real programs; github.com is a local stand-in, because no account can be used here.
+export GHSRV="$HOME/.ghsrv"; mkdir -p "$GHSRV/maya-example" "$HOME/.ghbin"; : > "$GHSRV/keys"; cp "$AQUI"/ghbin/* "$HOME/.ghbin/"; chmod +x "$HOME"/.ghbin/*
+export REAL_KEYGEN=$(command -v ssh-keygen) REAL_ADD=$(command -v ssh-add) PATH="$HOME/.ghbin:$PATH"
+printf '#!/bin/sh\necho a long pass phrase\n' > "$HOME/.ask"; chmod +x "$HOME/.ask"; export SSH_ASKPASS="$HOME/.ask" SSH_ASKPASS_REQUIRE=force DISPLAY=x
+C(){ reloj $2; echo "@@PASO $1"; eval "$4" 2>&1 < /dev/null; echo "@@FIN $?"; }
 { . "$AQUI/pasos.sh"; } > "$RUNNER_TEMP_U/$V.txt" 2>&1
 echo "@@SISTEMA $V $(uname -s) $(git --version)"
 echo "@@INICIO $V"; gzip -c "$RUNNER_TEMP_U/$V.txt" | base64 | tr -d '\r\n' | fold -w 3000; echo; echo "@@TERMINA $V"

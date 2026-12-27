@@ -1,0 +1,2 @@
+#!/bin/bash
+[ $# = 0 ] && set -- "$HOME/.ssh/id_ed25519"; exec "$REAL_ADD" "$@"
