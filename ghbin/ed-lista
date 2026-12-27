@@ -1,0 +1,5 @@
+#!/bin/bash
+if [ "$1" = -p ]; then shift; printf '%s\n' "$@" > "$HOME/.lista"; exit; fi
+[ -f "$HOME/.lista" ] || { echo "@@LISTA sin preparar" >&2; exit 1; }
+N=$(mktemp); while read -r v m; do l=$(grep -F " $m" "$1" | grep '^pick ' | head -1); [ -n "$l" ] || { echo "@@LISTA falta: $m" >&2; exit 1; }; echo "$v ${l#pick }" >> "$N"; done < "$HOME/.lista"
+cat "$N" > "$1"; rm "$N" "$HOME/.lista"

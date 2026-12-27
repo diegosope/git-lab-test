@@ -1,0 +1,4 @@
+#!/bin/bash
+if [ "$1" = -p ]; then printf '%s\n' "$2" > "$HOME/.mensaje"; exit; fi
+[ -f "$HOME/.mensaje" ] || { echo "@@EDITOR sin preparar" >&2; exit 1; }
+[ "$(cat "$HOME/.mensaje")" = = ] || cat "$HOME/.mensaje" > "$1"; rm "$HOME/.mensaje"
