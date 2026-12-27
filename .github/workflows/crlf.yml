@@ -1,0 +1,13 @@
+name: Line endings
+on:
+  push:
+    branches: [line-endings]
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - shell: bash
+        run: sed -i 's/\r$//' crlf.sh; bash crlf.sh
