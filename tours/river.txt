@@ -1,0 +1,4 @@
+title: River Cruise
+price: 25
+hours: 1
+start: Old Square
