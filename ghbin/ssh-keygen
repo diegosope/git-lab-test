@@ -1,2 +1,2 @@
 #!/bin/bash
-mkdir -p "$HOME/.ssh"; exec "$REAL_KEYGEN" "$@" -f "$HOME/.ssh/id_ed25519"
+mkdir -p "$HOME/.ssh"; case " $* " in *" -f "*|*" -Y "*) exec "$REAL_KEYGEN" "$@";; *" -t "*) exec "$REAL_KEYGEN" "$@" -f "$HOME/.ssh/id_ed25519";; *) exec "$REAL_KEYGEN" "$@";; esac

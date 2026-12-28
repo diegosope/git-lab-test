@@ -1,0 +1,4 @@
+#!/bin/bash
+H=${GHSRV:-/srv/github}/maya-example/city-tours.git/hooks/pre-receive; [ "$1" = off ] && { rm -f "$H"; exit; }
+mkdir -p "$(dirname "$H")"; printf '%s\n' '#!/bin/sh' 'while read a b r; do [ "$r" = refs/heads/main ] || continue' \
+ 'echo "error: GH013: Repository rule violations found for refs/heads/main."; echo "Review all repository rules at https://github.com/maya-example/city-tours/rules?ref=refs%2Fheads%2Fmain"; echo; echo "- Changes must be made through a pull request."; echo; exit 1; done' > "$H"; chmod 755 "$H"
