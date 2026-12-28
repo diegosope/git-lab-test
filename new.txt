@@ -1,0 +1,6 @@
+t(){ echo "\$ $1"; eval "$1" 2>&1; }
+git config --global user.name "Maya Torres"; git config --global user.email maya@example.com; git config --global init.defaultBranch main
+mkdir -p ~/git-lab; cd ~/git-lab; git init -q city-tours; cd city-tours; printf '# City Tours\n' > README.md; echo .env > .gitignore; git add .; git commit -qm "Start"; cd ..
+export DEBIAN_FRONTEND=noninteractive
+(sudo -E apt-get install -y git-filter-repo || sudo dnf install -y git-filter-repo) >/dev/null 2>&1
+env -i HOME=$HOME USER=maya TERM=dumb PATH=/usr/local/bin:/usr/bin:/bin script -qc 'bash -ic "bash /sec.sh"' /dev/null </dev/null
