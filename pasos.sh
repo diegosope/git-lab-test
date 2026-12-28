@@ -1100,28 +1100,28 @@ S 901 1802087944 '' ls
 S 902 1802088107 '' 'cd leo'
 S 903 1802088270 '' 'git config user.name "Leo Rivas"'
 S 904 1802088433 '' 'git config user.email "leo@example.com"'
-F 905 tours/harbor.txt <<'FIN'
-title: Harbor by Night
-price: 24
-hours: 3
+F 905 tours/old-town.txt <<'FIN'
+title: Old Town on Foot
+price: 18
+hours: 2
 FIN
 F 906 tours/river.txt <<'FIN'
 title: River Cruise
 price: 28
 hours: 1
 FIN
-S 907 1802088922 '' 'git commit -q -a -m "Raise the harbor price to 24"'
+S 907 1802088922 '' 'git commit -q -a -m "Name the tour Old Town on Foot"'
 S 908 1802089085 '' 'git add tours/river.txt'
 S 909 1802089248 '' 'git commit -q -m "Add the river cruise"'
 S 910 1802089411 '' 'git status -sb'
 S 911 1802089574 '' 'git log --oneline origin/main..main'
 S 912 1802089737 '' 'cd ../maya'
-F 913 tours/harbor.txt <<'FIN'
-title: Harbor by Night
-price: 22
-hours: 3
+F 913 tours/old-town.txt <<'FIN'
+title: Old Town Stories
+price: 18
+hours: 2
 FIN
-S 914 1802090063 '' 'git commit -q -a -m "Raise the harbor price to 22"'
+S 914 1802090063 '' 'git commit -q -a -m "Name the tour Old Town Stories"'
 S 915 1802090226 '' 'git push'
 S 916 1802090389 '' 'cd ../leo'
 S 917 1802090552 '' 'git push'
@@ -1131,14 +1131,14 @@ S 920 1802091041 '' 'git log --format="%h %an: %s" main..origin/main'
 S 921 1802091204 '' 'git diff --stat main...origin/main'
 S 922 1802091367 '' 'git merge origin/main'
 S 923 1802091530 '' 'git status --short'
-S 924 1802091693 '' 'cat tours/harbor.txt'
-F 925 tours/harbor.txt <<'FIN'
-title: Harbor by Night
-price: 23
-hours: 3
+S 924 1802091693 '' 'cat tours/old-town.txt'
+F 925 tours/old-town.txt <<'FIN'
+title: Old Town Stories on Foot
+price: 18
+hours: 2
 FIN
 S 926 1802092019 '' 'git diff --check'
-S 927 1802092182 '' 'git add tours/harbor.txt'
+S 927 1802092182 '' 'git add tours/old-town.txt'
 S 928 1802092345 '' 'git commit -q --no-edit'
 S 929 1802092508 '' 'git push'
 S 930 1802092671 '' 'cd ../maya'
@@ -1157,7 +1157,7 @@ S 942 1802094627 '' 'cd maya'
 S 943 1802094790 '' ls
 S 944 1802094953 '' 'git status -sb'
 S 945 1802095116 '' 'git log --graph --format="%an: %s" -6'
-S 946 1802095279 '' 'cat tours/harbor.txt'
+S 946 1802095279 '' 'cat tours/old-town.txt'
 S 947 1802095442 '' 'git rev-parse main'
 S 948 1802095605 '' 'cd ../leo'
 S 949 1802095768 '' 'git pull -q'
@@ -1973,3 +1973,319 @@ S 1625 1802899122 '' 'rm -rf ex6'
 S 1626 1802899285 '' 'rm fix-email.sh before.txt after.txt'
 S 1627 1802899448 '' ls
 H 1628 1802899611 '' 'export GIT_EDITOR="$VIEJO"; unset GIT_SEQUENCE_EDITOR'
+S 1629 1803110563 '' 'cd ~/git-lab/city-tours'
+S 1630 1803110726 '' 'git log --oneline --no-decorate -S "48 hours"'
+S 1631 1803110889 '' 'git show 9cdbc07'
+S 1632 1803111052 '' 'git blame --date=short -L 3,4 booking.txt'
+S 1633 1803111215 '' 'git blame --date=short tours/harbor.txt'
+S 1634 1803111378 '' 'git log --oneline --no-decorate -S "price: 20"'
+S 1635 1803111541 '' 'cd ~/git-lab'
+F 1636 helpers.sh <<'FIN'
+# tour FILE TITLE PRICE HOURS: writes a tour.
+tour() {
+  echo "title: $2" > "tours/$1.txt"
+  echo "price: $3" >> "tours/$1.txt"
+  echo "hours: $4" >> "tours/$1.txt"
+}
+# save MESSAGE: commits everything.
+save() { git add . && git commit -q -m "$1"; }
+FIN
+F 1637 season.sh <<'FIN'
+. ../helpers.sh
+tour river "River Cruise" 25 1
+save "Add the river cruise"
+echo "Gift cards: ask at the office." >> booking.txt
+save "Add the gift cards"
+tour winter "Winter Lights" 16 2
+save "Add the winter tour"
+tour river "River Cruise" 27 1
+save "Raise river to 27"
+echo "Parking: Mill Street." >> booking.txt
+save "Say where to park"
+tour chapel "Chapel and Crypt" 9 1
+save "Add the chapel tour"
+tour castle "Castle and Gardens" 23 3
+save "Raise castle to 23"
+tour winter "Winter Lights" 17 2
+echo "title: Harbor by Night" > tours/harbor.txt
+echo "price: 21" >> tours/harbor.txt
+save "Update two prices"
+tour chapel "Chapel and Crypt" 10 1
+save "Raise chapel to 10"
+echo "Audio guide: free." >> booking.txt
+save "Add the audio guide"
+tour spring "Spring Blossom" 19 2
+save "Add the spring tour"
+echo "Spring tours start in April." >> booking.txt
+save "Say when spring starts"
+FIN
+S 1638 1803112030 '' 'git clone -q --bare city-tours server.git'
+S 1639 1803112193 '' 'git clone -q server.git season'
+S 1640 1803112356 '' 'cd season'
+S 1641 1803112519 '' 'sh ../season.sh'
+S 1642 1803112682 '' 'git log --oneline --no-decorate -13'
+S 1643 1803112845 '' 'cat tours/harbor.txt'
+S 1644 1803113008 '' 'git show e1047e7:tours/harbor.txt'
+S 1645 1803113171 '' 'git status --short'
+S 1646 1803113334 '' 'git bisect start'
+S 1647 1803113497 '' 'git bisect bad'
+S 1648 1803113660 '' 'git bisect good e1047e7'
+S 1649 1803113823 '' 'cat tours/harbor.txt'
+S 1650 1803113986 '' 'git bisect good'
+S 1651 1803114149 '' 'cat tours/harbor.txt'
+S 1652 1803114312 '' 'git bisect bad'
+S 1653 1803114475 '' 'cat tours/harbor.txt'
+S 1654 1803114638 '' 'git bisect bad'
+S 1655 1803114801 '' 'cat tours/harbor.txt'
+S 1656 1803114964 '' 'git bisect good'
+S 1657 1803115127 '' 'git bisect reset'
+F 1658 ../check.sh <<'FIN'
+#!/bin/sh
+# Checks that every tour has a title, a price, and its hours.
+status=0
+for file in tours/*.txt; do
+  for field in title price hours; do
+    if ! grep -q "^$field: ." "$file"; then
+      echo "$file: missing $field"
+      status=1
+    fi
+  done
+done
+[ $status -eq 0 ] && echo "All tours are complete."
+exit $status
+FIN
+S 1659 1803115453 '' 'sh ../check.sh'
+S 1660 1803115616 '' 'git switch -q --detach e1047e7'
+S 1661 1803115779 '' 'sh ../check.sh'
+S 1662 1803115942 '' 'git switch -q main'
+S 1663 1803116105 '' 'git bisect start main e1047e7'
+S 1664 1803116268 '' 'git bisect run sh ../check.sh'
+S 1665 1803116431 '' 'git show --stat --format='"'"'%h %an: %s'"'"' bisect/bad'
+S 1666 1803116594 '' 'git bisect reset'
+S 1667 1803116757 '' 'git tag -a v1.0.0 -m "First brochure" 5963443'
+S 1668 1803116920 '' 'git tag -n'
+S 1669 1803117083 '' 'git log --oneline v1.0.0..main'
+S 1670 1803117246 '' 'git log --oneline -1 v1.0.0'
+S 1671 1803117409 '' 'git describe'
+S 1672 1803117572 '' 'git push -q origin main'
+S 1673 1803117735 '' 'git push origin v1.0.0'
+S 1674 1803117898 '' 'git switch -c fix-1.0 v1.0.0'
+S 1675 1803118061 '' 'sh ../check.sh'
+F 1676 tours/harbor.txt <<'FIN'
+title: Harbor by Night
+price: 21
+hours: 3
+FIN
+S 1677 1803118387 '' 'sh ../check.sh'
+S 1678 1803118550 '' 'git commit -q -a -m "Bring back the harbor hours"'
+S 1679 1803118713 '' 'git tag -a v1.0.1 -m "Fix the harbor hours"'
+S 1680 1803118876 '' 'git diff v1.0.0 v1.0.1'
+S 1681 1803119039 '' 'git switch -q main'
+S 1682 1803119202 '' 'git merge -q --no-edit fix-1.0'
+S 1683 1803119365 '' 'sh ../check.sh'
+S 1684 1803119528 '' 'git log --oneline --graph -5'
+S 1685 1803119691 '' 'git push origin main v1.0.1'
+S 1686 1803119854 '' 'git branch -d fix-1.0'
+S 1687 1803120017 '' 'cd ~/git-lab'
+S 1688 1803120180 '' 'rm -rf season server.git'
+S 1689 1803120343 '' 'rm season.sh'
+S 1690 1803120506 '' ls
+F 1691 summer.sh <<'FIN'
+. ../helpers.sh
+tour sunset "Sunset Walk" 20 2
+save "Add the sunset walk"
+echo "Sunset Walk: bring a jacket." >> booking.txt
+save "Say what to bring"
+tour bridge "Old Bridge" 10 1
+save "Add the bridge tour"
+tour castle "Castle and Gardens" 23 3
+save "Raise castle to 23"
+tour boats "Harbor by Boat" 28 1
+save "Add the boat tour"
+tour sunset "Sunset Walk" 21 2
+echo "title: Old Town Walk" > tours/old-town.txt
+echo "Price: 19" >> tours/old-town.txt
+echo "hours: 2" >> tours/old-town.txt
+save "Set summer prices"
+echo "Open on Sundays in August." >> booking.txt
+save "Open on Sundays"
+echo "title: Old Town Walk" > tours/old-town.txt
+echo "Price: 20" >> tours/old-town.txt
+echo "hours: 2" >> tours/old-town.txt
+save "Raise old town to 20"
+echo "Boats: tickets at the pier." >> booking.txt
+save "Say where boats leave"
+git tag -a v1.0.0 -m "Summer brochure"
+tour autumn "Autumn Colors" 18 2
+save "Add the autumn tour"
+tour boats "Harbor by Boat" 30 1
+save "Raise boats to 30"
+FIN
+S 1692 1803120832 '' 'cd ~/git-lab'
+S 1693 1803120995 '' 'git clone -q --bare city-tours server.git'
+S 1694 1803121158 '' 'git clone -q server.git maya'
+S 1695 1803121321 '' 'cd maya'
+S 1696 1803121484 '' 'sh ../summer.sh'
+S 1697 1803121647 '' 'git push -q origin main v1.0.0'
+S 1698 1803121810 '' 'git log --oneline --no-decorate v1.0.0..main'
+S 1699 1803121973 '' 'git log --oneline --no-decorate -10 v1.0.0'
+S 1700 1803122136 '' 'cd ..'
+S 1701 1803122299 '' 'git clone -q server.git leo'
+S 1702 1803122462 '' 'cd maya'
+S 1703 1803122625 '' 'git switch -q --detach v1.0.0'
+S 1704 1803122788 '' 'sh ../check.sh'
+S 1705 1803122951 '' 'cat tours/old-town.txt'
+S 1706 1803123114 '' 'cat tours/castle.txt'
+S 1707 1803123277 '' 'git blame --date=short tours/old-town.txt'
+S 1708 1803123440 '' 'git switch -q --detach e1047e7'
+S 1709 1803123603 '' 'sh ../check.sh'
+S 1710 1803123766 '' 'git bisect start v1.0.0 e1047e7'
+S 1711 1803123929 '' 'git bisect run sh ../check.sh'
+S 1712 1803124092 '' 'git show --oneline bisect/bad -- tours/old-town.txt'
+S 1713 1803124255 '' 'git bisect reset'
+S 1714 1803124418 '' 'git switch -q -c fix-1.0 v1.0.0'
+F 1715 tours/old-town.txt <<'FIN'
+title: Old Town Walk
+price: 20
+hours: 2
+FIN
+S 1716 1803124744 '' 'sh ../check.sh'
+S 1717 1803124907 '' 'git diff --stat'
+S 1718 1803125070 '' 'git commit -q -a -m "Fix the old town price field"'
+S 1719 1803125233 '' 'git tag -a v1.0.1 -m "Fix the old town price"'
+S 1720 1803125396 '' 'git switch -q main'
+S 1721 1803125559 '' 'git merge -q --no-edit fix-1.0'
+S 1722 1803125722 '' 'sh ../check.sh'
+S 1723 1803125885 '' 'cat tours/old-town.txt tours/boats.txt'
+S 1724 1803126048 '' 'git push origin main v1.0.1'
+S 1725 1803126211 '' 'git branch -d fix-1.0'
+S 1726 1803126374 '' 'cd ../leo'
+S 1727 1803126537 '' 'git fetch'
+S 1728 1803126700 '' 'git switch -q --detach v1.0.1'
+S 1729 1803126863 '' 'sh ../check.sh'
+S 1730 1803127026 '' 'git diff --stat v1.0.0 v1.0.1'
+S 1731 1803127189 '' 'git switch -q main'
+S 1732 1803127352 '' 'git pull -q'
+S 1733 1803127515 '' 'git tag -n'
+S 1734 1803127678 '' 'git log --oneline v1.0.0..v1.0.1'
+S 1735 1803127841 '' 'git branch --contains v1.0.1'
+S 1736 1803128004 '' 'git describe'
+S 1737 1803128167 '' 'cd ~/git-lab'
+S 1738 1803128330 '' 'rm -rf maya leo server.git'
+S 1739 1803128493 '' 'rm summer.sh'
+S 1740 1803128656 '' ls
+S 1741 1803128819 '' 'cd ~/git-lab/city-tours'
+S 1742 1803128982 '' 'git switch -q main'
+S 1743 1803129145 '' 'git pull -q'
+S 1744 1803129308 '' 'cp ../check.sh .'
+S 1745 1803129471 '' 'sh check.sh'
+S 1746 1803129634 '' 'git add check.sh'
+S 1747 1803129797 '' 'git commit -q -m "Add a check for the tours"'
+S 1748 1803129960 '' 'git push -q'
+S 1749 1803130123 '' 'git tag -a v1.0.0 -m "First version"'
+S 1750 1803130286 '' 'git push origin v1.0.0'
+S 1751 1803130449 '' 'git status -sb'
+S 1752 1803130612 '' 'cd ~/git-lab'
+S 1753 1803130775 '' 'git clone -q city-tours ex3'
+S 1754 1803130938 '' 'cd ex3'
+S 1755 1803131101 '' 'echo "Children under 6: free." >> booking.txt'
+S 1756 1803131264 '' 'git commit -q -a -m "Say what children pay"'
+S 1757 1803131427 '' 'echo "Audio guide: 2 a day." >> booking.txt'
+S 1758 1803131590 '' 'git commit -q -a -m "Add the audio guide"'
+S 1759 1803131753 '' 'grep -v "under 6" booking.txt > new.txt'
+S 1760 1803131916 '' 'echo "Gift cards: at the office." >> new.txt'
+S 1761 1803132079 '' 'mv new.txt booking.txt'
+S 1762 1803132242 '' 'git commit -q -a -m "Add the gift cards"'
+S 1763 1803132405 '' 'echo "Parking: Mill Street." >> booking.txt'
+S 1764 1803132568 '' 'git commit -q -a -m "Say where to park"'
+S 1765 1803132731 '' 'cd ~/git-lab'
+S 1766 1803132894 '' 'git clone -q --bare city-tours shop.git'
+S 1767 1803133057 '' 'git clone -q shop.git ex4'
+S 1768 1803133220 '' 'cd ex4'
+S 1769 1803133383 '' '. ../helpers.sh'
+S 1770 1803133546 '' 'tour bridge "Old Bridge" 10 1'
+S 1771 1803133709 '' 'save "Add the bridge tour"'
+S 1772 1803133872 '' 'git tag -a v1.1.0 -m "Bridge and river tours"'
+S 1773 1803134035 '' 'tour river "River Cruise" 25 1'
+S 1774 1803134198 '' 'save "Add the river cruise"'
+S 1775 1803134361 '' 'git push -q'
+S 1776 1803134524 '' 'cd ~/git-lab'
+S 1777 1803134687 '' 'git clone -q city-tours ex5'
+S 1778 1803134850 '' 'cd ex5'
+S 1779 1803135013 '' '. ../helpers.sh'
+S 1780 1803135176 '' 'tour bridge "Old Bridge" 10 1'
+S 1781 1803135339 '' 'save "Add the bridge tour"'
+S 1782 1803135502 '' 'git mv tours walks'
+S 1783 1803135665 '' 'save "Rename the folder"'
+S 1784 1803135828 '' 'echo "Pets welcome." >> booking.txt'
+S 1785 1803135991 '' 'save "Welcome pets"'
+S 1786 1803136154 '' 'echo "Gift cards: at the office." >> booking.txt'
+S 1787 1803136317 '' 'save "Add the gift cards"'
+S 1788 1803136480 '' 'git mv walks tours'
+S 1789 1803136643 '' 'save "Undo the new name"'
+S 1790 1803136806 '' 'tour river "River Cruise" 25 ""'
+S 1791 1803136969 '' 'save "Add the river cruise"'
+S 1792 1803137132 '' 'echo "Parking: Mill Street." >> booking.txt'
+S 1793 1803137295 '' 'save "Say where to park"'
+S 1794 1803137458 '' 'cd ~/git-lab'
+S 1795 1803137621 '' 'git clone -q city-tours ex6'
+S 1796 1803137784 '' 'cd ex6'
+S 1797 1803137947 '' '. ../helpers.sh'
+S 1798 1803138110 '' 'tour bridge "Old Bridge" 100 1'
+S 1799 1803138273 '' 'save "Add the bridge tour"'
+S 1800 1803138436 '' 'git tag -a v1.1.0 -m "Bridge tour"'
+S 1801 1803138599 '' 'tour spring "Spring Blossom" 19 2'
+S 1802 1803138762 '' 'save "Add the spring tour"'
+S 1803 1803138925 '' 'tour bridge "Old Bridge" 10 1'
+S 1804 1803139088 '' 'save "Fix the bridge price"'
+S 1805 1803139251 '' 'echo "Spring tours start in April." >> booking.txt'
+S 1806 1803139414 '' 'save "Say when spring starts"'
+S 1807 1803139577 '' 'cd ~/git-lab/ex3'
+S 1808 1803139740 '' 'git log --oneline --no-decorate -S "under 6"'
+S 1809 1803139903 '' 'git show --format='"'"'%h %an: %s'"'"' 0f3fad9'
+S 1810 1803140066 '' 'echo "Children under 6: free." >> booking.txt'
+S 1811 1803140229 '' 'git commit -q -a -m "Say again what children pay"'
+S 1812 1803140392 '' 'tail -4 booking.txt'
+S 1813 1803140555 '' 'cd ~/git-lab'
+S 1814 1803140718 '' 'rm -rf ex3'
+S 1815 1803140881 '' 'cd ~/git-lab/ex4'
+S 1816 1803141044 '' 'git --git-dir=../shop.git tag'
+S 1817 1803141207 '' 'git log --oneline --no-decorate v1.1.0..main'
+S 1818 1803141370 '' 'git tag -d v1.1.0'
+S 1819 1803141533 '' 'git tag -a v1.1.0 -m "Bridge and river tours"'
+S 1820 1803141696 '' 'git log --oneline v1.1.0..main'
+S 1821 1803141859 '' 'git push origin v1.1.0'
+S 1822 1803142022 '' 'cd ~/git-lab'
+S 1823 1803142185 '' 'rm -rf ex4 shop.git'
+S 1824 1803142348 '' 'cd ~/git-lab/ex5'
+S 1825 1803142511 '' 'git bisect start main v1.0.0'
+S 1826 1803142674 '' 'git bisect run sh ../check.sh'
+S 1827 1803142837 '' 'git show -s --format='"'"'%h %s'"'"' bisect/bad'
+S 1828 1803143000 '' 'git bisect reset'
+F 1829 ../try.sh <<'FIN'
+[ -d tours ] || exit 125
+sh ../check.sh
+FIN
+S 1830 1803143326 '' 'git bisect start main v1.0.0'
+S 1831 1803143489 '' 'git bisect run sh ../try.sh'
+S 1832 1803143652 '' 'git show -s --format='"'"'%h %s'"'"' bisect/bad'
+S 1833 1803143815 '' 'git bisect reset'
+S 1834 1803143978 '' 'cat tours/river.txt'
+S 1835 1803144141 '' 'cd ~/git-lab'
+S 1836 1803144304 '' 'rm -rf ex5'
+S 1837 1803144467 '' 'rm try.sh'
+S 1838 1803144630 '' 'cd ~/git-lab/ex6'
+S 1839 1803144793 '' 'git log --oneline --no-decorate v1.1.0..main'
+S 1840 1803144956 '' 'git switch -q -c fix-1.1 v1.1.0'
+S 1841 1803145119 '' 'git cherry-pick 0f02f1c'
+S 1842 1803145282 '' 'git tag -a v1.1.1 -m "Fix the bridge price"'
+S 1843 1803145445 '' 'git diff --stat v1.1.0 v1.1.1'
+S 1844 1803145608 '' 'git switch -q main'
+S 1845 1803145771 '' 'git diff v1.1.1 main -- tours/bridge.txt'
+S 1846 1803145934 '' 'git branch -d fix-1.1'
+S 1847 1803146097 '' 'git branch -D fix-1.1'
+S 1848 1803146260 '' 'git tag'
+S 1849 1803146423 '' 'cd ~/git-lab'
+S 1850 1803146586 '' 'rm -rf ex6'
+S 1851 1803146749 '' 'rm helpers.sh check.sh'
+S 1852 1803146912 '' ls
