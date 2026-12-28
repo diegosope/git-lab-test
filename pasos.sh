@@ -2326,7 +2326,7 @@ S 1886 1803374001 '' 'git gc -q --prune=now'
 S 1887 1803374164 '' 'git reflog'
 S 1888 1803374327 '' 'cd ~/git-lab'
 S 1889 1803374490 '' 'rm -rf leak'
-S 1890 1803374653 '' 'git filter-repo --version'
+S 1890 1803374653 '' 'git filter-repo -h | grep sdr'
 S 1891 1803374816 '' 'cd ~/git-lab'
 S 1892 1803374979 '' 'git clone -q --bare city-tours old.git'
 S 1893 1803375142 '' 'git clone -q old.git spill'
@@ -2599,3 +2599,197 @@ S 2137 1803414914 '' 'git log --all --oneline -S "555-0199"'
 S 2138 1803415077 '' 'cd ~/git-lab'
 S 2139 1803415240 '' 'rm -rf ex6 ex6-leo club.git'
 H 2140 1803415403 '' 'export GIT_EDITOR="$VIEJO"; unset GIT_SEQUENCE_EDITOR'
+S 2141 1803974563 '' 'cd ~/git-lab'
+F 2142 check.sh <<'FIN'
+#!/bin/sh
+# Checks that every tour has a title, a price, and its hours.
+# It also looks for conflict marks that someone left behind.
+status=0
+for file in tours/*.txt; do
+  for field in title price hours; do
+    if ! grep -q "^$field: [[:alnum:]]" "$file"; then
+      echo "$file: missing $field"
+      status=1
+    fi
+  done
+done
+if git grep -n -E '^(<<<<<<<|>>>>>>>) '; then
+  echo "Conflict marks left in these lines."
+  status=1
+fi
+[ $status -eq 0 ] && echo "All tours are complete."
+exit $status
+FIN
+S 2143 1803974889 '' 'git clone -q city-tours trial'
+S 2144 1803975052 '' 'cd trial'
+S 2145 1803975215 '' 'sh ../check.sh'
+S 2146 1803975378 '' 'echo "<<<<<<< HEAD" >> booking.txt'
+S 2147 1803975541 '' 'sh ../check.sh'
+S 2148 1803975704 '' 'git restore booking.txt'
+F 2149 ../check.yml <<'FIN'
+name: Check tours
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check every tour
+        run: sh check.sh
+FIN
+S 2150 1803976030 '' 'grep -c "$(printf '"'"'\t'"'"')" ../check.yml'
+S 2151 1803976193 '' 'cd ~/git-lab'
+S 2152 1803976356 '' 'git clone -q trial fresh'
+S 2153 1803976519 '' 'cd fresh'
+S 2154 1803976682 '' 'sh check.sh'
+S 2155 1803976845 '' 'cd ..'
+S 2156 1803977008 '' 'rm -rf fresh trial'
+S 2157 1803977171 '' 'cd ~/git-lab/city-tours'
+S 2158 1803977334 '' 'git switch -q main'
+S 2159 1803977497 '' 'git pull -q'
+S 2160 1803977660 '' 'git status -sb'
+S 2161 1803977823 '' 'git switch -c checks'
+S 2162 1803977986 '' 'cp ../check.sh .'
+S 2163 1803978149 '' 'sh check.sh'
+S 2164 1803978312 '' 'git commit -q -a -m "Look for conflict marks"'
+S 2165 1803978475 '' 'mkdir -p .github/workflows'
+S 2166 1803978638 '' 'cp ../check.yml .github/workflows/'
+S 2167 1803978801 '' 'git add .github'
+S 2168 1803978964 '' 'git commit -q -m "Check the tours on GitHub"'
+S 2169 1803979127 '' 'git diff --stat main..'
+S 2170 1803979290 '' 'git push -q -u origin checks'
+H 2171 1803979453 '' 'gh-pr 4 checks'
+H 2172 1803979616 '' 'gh-merge 4 checks "Check the tours on GitHub"'
+S 2173 1803979779 '' 'git switch -q main'
+S 2174 1803979942 '' 'git pull -q --prune'
+S 2175 1803980105 '' 'git branch -d checks'
+S 2176 1803980268 '' 'git switch -q -c lighthouse'
+F 2177 tours/lighthouse.txt <<'FIN'
+title: Lighthouse at Dusk
+price: 14
+FIN
+S 2178 1803980594 '' 'git add tours/lighthouse.txt'
+S 2179 1803980757 '' 'git commit -q -m "Add the lighthouse tour"'
+S 2180 1803980920 '' 'git push -q -u origin lighthouse'
+H 2181 1803981083 '' 'gh-pr 5 lighthouse'
+S 2182 1803981246 '' 'sh check.sh'
+F 2183 tours/lighthouse.txt <<'FIN'
+title: Lighthouse at Dusk
+price: 14
+hours: 2
+FIN
+S 2184 1803981572 '' 'sh check.sh'
+S 2185 1803981735 '' 'git commit -q -a -m "Say how long the lighthouse takes"'
+S 2186 1803981898 '' 'git push -q'
+H 2187 1803982061 '' 'gh-merge 5 lighthouse "Add the lighthouse tour"'
+S 2188 1803982224 '' 'git switch -q main'
+S 2189 1803982387 '' 'git pull -q --prune'
+S 2190 1803982550 '' 'git branch -d lighthouse'
+S 2191 1803982713 '' 'git switch -q -c broken'
+S 2192 1803982876 '' 'printf '"'"'\tretries: 3\n'"'"' >> .github/workflows/check.yml'
+S 2193 1803983039 '' 'tail -n 2 .github/workflows/check.yml'
+S 2194 1803983202 '' 'git commit -q -a -m "Break the workflow on purpose"'
+S 2195 1803983365 '' 'git push -q -u origin broken'
+H 2196 1803983528 '' 'gh-pr 6 broken'
+S 2197 1803983691 '' 'git revert --no-edit HEAD'
+S 2198 1803983854 '' 'git diff main'
+S 2199 1803984017 '' 'git push -q'
+H 2200 1803984180 '' 'gh-close 6 broken'
+S 2201 1803984343 '' 'git switch -q main'
+S 2202 1803984506 '' 'git fetch -q --prune'
+S 2203 1803984669 '' 'git branch -D broken'
+S 2204 1803984832 '' 'git status -sb'
+S 2205 1803984995 '' 'git log --oneline --graph --no-decorate -7'
+S 2206 1803985158 '' 'git ls-files .github tours'
+S 2207 1803985321 '' 'sh check.sh'
+S 2208 1803985484 '' 'cd ~/git-lab'
+S 2209 1803985647 '' 'git clone -q city-tours ex4'
+S 2210 1803985810 '' 'cd ex4'
+S 2211 1803985973 '' 'git switch -q -c office'
+S 2212 1803986136 '' 'echo '"'"'grep -q "Phone: " booking.txt'"'"' > office.sh'
+S 2213 1803986299 '' 'echo '"'"'sh check.sh && sh office.sh'"'"' > check-all.sh'
+S 2214 1803986462 '' 'git add check-all.sh'
+S 2215 1803986625 '' 'git commit -q -m "Check the office data too"'
+S 2216 1803986788 '' 'sh check-all.sh'
+S 2217 1803986951 '' 'cd ~/git-lab'
+S 2218 1803987114 '' 'git clone -q city-tours ex5'
+S 2219 1803987277 '' 'cd ex5'
+S 2220 1803987440 '' 'git switch -q -c starts'
+F 2221 starts.sh <<'FIN'
+#!/bin/sh
+# Checks that every tour says where it starts.
+status=0
+for file in tours/*.txt; do
+  if ! grep -q "^start: " "$file"; then
+    echo "$file: missing start"
+    status=1
+  fi
+done
+exit $status
+FIN
+S 2222 1803987766 '' 'for f in tours/*.txt; do echo "start: Old Square" >> $f; done'
+S 2223 1803987929 '' 'git add .'
+S 2224 1803988092 '' 'git commit -q -m "Ask every tour for its start"'
+S 2225 1803988255 '' 'git switch -q -c river main'
+F 2226 tours/river.txt <<'FIN'
+title: River Cruise
+price: 25
+hours: 1
+FIN
+S 2227 1803988581 '' 'git add .'
+S 2228 1803988744 '' 'git commit -q -m "Add the river tour"'
+S 2229 1803988907 '' 'cd ~/git-lab'
+S 2230 1803989070 '' 'git clone -q city-tours ex6'
+S 2231 1803989233 '' 'cd ex6'
+S 2232 1803989396 '' 'git switch -q -c prices'
+S 2233 1803989559 '' 'cd ~/git-lab/ex4'
+S 2234 1803989722 '' 'git status --short'
+S 2235 1803989885 '' 'cd ~/git-lab'
+S 2236 1803990048 '' 'git clone -q ex4 ex4-fresh'
+S 2237 1803990211 '' 'cd ex4-fresh'
+S 2238 1803990374 '' 'sh check-all.sh'
+S 2239 1803990537 '' 'cd ../ex4'
+S 2240 1803990700 '' 'git add office.sh'
+S 2241 1803990863 '' 'git commit -q -m "Add the office check"'
+S 2242 1803991026 '' 'cd ..'
+S 2243 1803991189 '' 'rm -rf ex4-fresh'
+S 2244 1803991352 '' 'git clone -q ex4 ex4-fresh'
+S 2245 1803991515 '' 'cd ex4-fresh'
+S 2246 1803991678 '' 'sh check-all.sh'
+S 2247 1803991841 '' 'cd ~/git-lab'
+S 2248 1803992004 '' 'rm -rf ex4 ex4-fresh'
+S 2249 1803992167 '' 'cd ~/git-lab/ex5'
+S 2250 1803992330 '' 'sh check.sh'
+S 2251 1803992493 '' 'git switch -q starts'
+S 2252 1803992656 '' 'sh check.sh && sh starts.sh'
+S 2253 1803992819 '' 'git switch -q --detach main'
+S 2254 1803992982 '' 'git merge -q starts'
+S 2255 1803993145 '' 'git merge -q --no-edit river'
+S 2256 1803993308 '' 'sh check.sh && sh starts.sh'
+S 2257 1803993471 '' 'cd ~/git-lab'
+S 2258 1803993634 '' 'rm -rf ex5'
+S 2259 1803993797 '' 'cd ~/git-lab/ex6'
+F 2260 prices.sh <<'FIN'
+#!/bin/sh
+# Checks that every price is a whole number.
+if grep '^price: ' tours/*.txt | grep -v ': [0-9][0-9]*$'; then
+  echo "These prices are not whole numbers."
+  exit 1
+fi
+echo "All prices are numbers."
+FIN
+S 2261 1803994123 '' 'sh prices.sh'
+S 2262 1803994286 '' 'echo "price: 25 euros" > tours/river.txt'
+S 2263 1803994449 '' 'sh prices.sh'
+S 2264 1803994612 '' 'rm tours/river.txt'
+S 2265 1803994775 '' 'cd ~/git-lab'
+S 2266 1803994938 '' 'rm -rf ex6'

@@ -1,0 +1,3 @@
+#!/bin/bash
+# gh-close NÚMERO RAMA: hace de «Close pull request» y «Delete branch», sin fusionar
+umask 0; export GIT_DIR=${GHSRV:-/srv/github}/maya-example/city-tours.git; git update-ref refs/pull/$1/head refs/heads/$2 && git update-ref -d refs/heads/$2

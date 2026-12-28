@@ -1,2 +1,3 @@
 #!/bin/bash
+# gh-pr NÚMERO RAMA: hace de «Create pull request» (GitHub guarda la rama también como refs/pull/NÚMERO/head)
 umask 0; export GIT_DIR=${GHSRV:-/srv/github}/maya-example/city-tours.git; git update-ref refs/pull/$1/head refs/heads/$2
