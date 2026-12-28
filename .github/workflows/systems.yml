@@ -21,7 +21,7 @@ jobs:
           export RUNNER_TEMP_U=$(cygpath -u "$RUNNER_TEMP")
           for v in win-ok win-notepad win-sin-ajuste; do bash correr.sh $v; done
   macos:
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v7
       - run: brew install git-filter-repo; mkdir fr; ln -s "$(command -v git-filter-repo)" fr/
