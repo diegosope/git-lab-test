@@ -1,2 +1,3 @@
 #!/bin/bash
+# gh-new NOMBRE: hace de «Create repository», vacío
 S=${GHSRV:-/srv/github}; umask 0; git init -q --bare --shared=all --object-format=sha1 --initial-branch=main $S/maya-example/$1.git; dirname "$(command -v git)" > $S/bin; chmod 666 $S/bin

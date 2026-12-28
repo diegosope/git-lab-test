@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+"""contesta R1 R2 … -- orden: ejecuta la orden en un terminal y contesta a cada pregunta (línea que se queda en «: » o «? »)."""
+import os, pty, select, sys
+i = sys.argv.index("--"); R = sys.argv[1:i]; pid, fd = pty.fork()
+if pid == 0: os.execvp("bash", ["bash", "-c", " ".join(sys.argv[i + 1:])])
+b = ""
+while True:
+    if not select.select([fd], [], [], 15)[0]: b += "\n@@ESPERA"; os.kill(pid, 9); break
+    try: x = os.read(fd, 4096)
+    except OSError: break
+    if not x: break
+    b += x.decode("utf-8", "replace")
+    if R and b.rstrip("\x00").endswith((": ", "? ")): os.write(fd, (R.pop(0) + "\n").encode())
+_, e = os.waitpid(pid, 0); sys.stdout.write(b.replace("\r\n", "\n")); sys.stdout.flush()
+if R: print("@@SOBRAN", R)
+sys.exit(os.waitstatus_to_exitcode(e) & 255)

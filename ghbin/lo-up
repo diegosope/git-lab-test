@@ -1,0 +1,3 @@
+#!/usr/bin/python3
+import fcntl, socket, struct  # sube la interfaz local de la red aislada (no hay orden «ip»)
+s = socket.socket(); fcntl.ioctl(s, 0x8914, struct.pack("16sh14x", b"lo", 0x1 | 0x40))

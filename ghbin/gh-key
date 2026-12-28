@@ -1,2 +1,3 @@
 #!/bin/bash
+# gh-key: hace de «Add SSH key» en la web
 cat "$HOME/.ssh/id_ed25519.pub" >> ${GHSRV:-/srv/github}/keys
