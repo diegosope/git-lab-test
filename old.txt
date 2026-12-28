@@ -8,4 +8,4 @@ t 'sudo -E apt install -y pipx' | tail -4
 t 'pipx install git-filter-repo' | tail -4
 t 'pipx ensurepath' | tail -4
 echo '-- new window'
-env -i HOME=$HOME USER=maya TERM=dumb PATH=/usr/local/bin:/usr/bin:/bin script -qc 'bash -ic "bash /sec.sh"' /dev/null </dev/null
+env -i HOME=$HOME USER=maya TERM=xterm GIT_PAGER=cat PATH=/usr/local/bin:/usr/bin:/bin script -qc 'bash -ic "bash /sec.sh"' /dev/null </dev/null
