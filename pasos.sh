@@ -2493,32 +2493,6 @@ S 2034 1803397799 '' 'git commit -q --allow-empty -m "Test the rule"'
 S 2035 1803397962 '' 'git push'
 S 2036 1803398125 '' 'git reset --keep origin/main'
 S 2037 1803398288 '' 'git status -sb'
-S 81892 1803374653 '' 'git filter-repo -h | grep sdr'
-S 81893 1803374816 '' 'cd ~/git-lab'
-S 81894 1803374979 '' 'git clone -q --bare city-tours old.git'
-S 81895 1803375142 '' 'git clone -q old.git spill'
-S 81896 1803375305 '' 'cd spill'
-S 81897 1803375468 '' 'echo "API_TOKEN=FAKE-TOKEN-DO-NOT-USE-0000" > .env'
-S 81898 1803375631 '' 'git add -f .env'
-S 81899 1803375794 '' 'git commit -q -m "Publish the prices online"'
-S 81900 1803375957 '' 'git tag -a v1.9.0 -m "Prices online"'
-S 81901 1803376120 '' 'echo "Key: FAKE-TOKEN-DO-NOT-USE-0000" >> README.md'
-S 81902 1803376283 '' 'git commit -q -a -m "Explain the settings"'
-S 81903 1803376446 '' 'git push -q origin main v1.9.0'
-S 81904 1803376609 '' 'cd ..'
-S 81905 1803376772 '' 'echo "FAKE-TOKEN-DO-NOT-USE-0000==>REMOVED" > secrets.txt'
-S 81906 1803376935 '' 'git clone -q --no-local old.git clean'
-S 81907 1803377098 '' 'cd clean'
-S 81908 1803377261 '' pwd
-S 81909 1803377424 '' 'git filter-repo --sensitive-data-removal \
-    --replace-text ../secrets.txt'
-S 81910 1803377587 '' 'git log --all --oneline -S "FAKE-TOKEN"'
-S 81911 1803377750 '' 'git show v1.9.0:.env'
-S 81912 1803377913 '' 'tail -n 1 README.md'
-S 81913 1803378076 '' 'git push --force --mirror origin'
-S 81914 1803378239 '' 'cd ~/git-lab'
-S 81915 1803378402 '' 'rm secrets.txt'
-S 81916 1803378565 '' 'rm -rf old.git spill clean'
 S 2038 1803398451 '' 'cd ~/git-lab'
 S 2039 1803398614 '' 'git clone -q city-tours ex3'
 S 2040 1803398777 '' 'cd ex3'
@@ -3054,34 +3028,215 @@ S 2399 1804600553 '' 'sh check.sh'
 S 2400 1804600716 '' 'git commit -q -a -m "Put the castle price back"'
 S 2401 1804600879 '' 'git diff v1.1.3 -- tours/castle.txt'
 S 2402 1804601042 '' 'git tag -a v1.2.2 -m "Castle price corrected"'
-S 2403 1804601205 '' 'git push -q origin main v1.2.2'
-S 2404 1804601368 '' 'git describe'
-S 2405 1804601531 '' 'cd ~/git-lab'
-S 2406 1804601694 '' 'rm -rf ex6 shop.git'
+S 2403 1804601205 '' 'git push -q origin main'
+S 2404 1804601368 '' 'git push -q origin v1.2.2'
+S 2405 1804601531 '' 'git describe'
+S 2406 1804601694 '' 'cd ~/git-lab'
+S 2407 1804601857 '' 'rm -rf ex6 shop.git'
+S 2408 1805184163 '' 'cd ~/git-lab'
+S 2409 1805184326 '' 'ls helpers.sh pre-commit'
+S 2410 1805184489 '' 'git -C city-tours status -sb'
+S 2411 1805184652 '' 'git -C city-tours tag -n -l v1.1.1'
+H 2412 1805184815 '' 'cd ~/git-lab'
+F 2413 final.sh <<'FIN'
+#!/bin/sh
+# Builds the practice office, in a new folder called final.
+set -e
+. ./helpers.sh
+git clone -q -b main city-tours final/maya
+cd final/maya
+mail=$(git -C ../../city-tours config user.email)
+git config user.email "$mail"
+git reset -q --keep v1.1.1
+git clone -q --bare . ../office.git
+git remote set-url origin ../office.git
+git fetch -q --prune
 
-S 91892 1803374653 '' 'git filter-repo -h | grep sdr'
-S 91893 1803374816 '' 'cd ~/git-lab'
-S 91894 1803374979 '' 'git clone -q --bare city-tours old.git'
-S 91895 1803375142 '' 'git clone -q old.git spill'
-S 91896 1803375305 '' 'cd spill'
-S 91897 1803375468 '' 'echo "API_TOKEN=FAKE-TOKEN-DO-NOT-USE-0000" > .env'
-S 91898 1803375631 '' 'git add -f .env'
-S 91899 1803375794 '' 'git commit -q -m "Publish the prices online"'
-S 91900 1803375957 '' 'git tag -a v1.9.0 -m "Prices online"'
-S 91901 1803376120 '' 'echo "Key: FAKE-TOKEN-DO-NOT-USE-0000" >> README.md'
-S 91902 1803376283 '' 'git commit -q -a -m "Explain the settings"'
-S 91903 1803376446 '' 'git push -q origin main v1.9.0'
-S 91904 1803376609 '' 'cd ..'
-S 91905 1803376772 '' 'echo "FAKE-TOKEN-DO-NOT-USE-0000==>REMOVED" > secrets.txt'
-S 91906 1803376935 '' 'git clone -q --no-local old.git clean'
-S 91907 1803377098 '' 'cd clean'
-S 91908 1803377261 '' pwd
-S 91909 1803377424 '' 'git filter-repo --sensitive-data-removal \
-    --replace-text ../secrets.txt'
-S 91910 1803377587 '' 'git log --all --oneline -S "FAKE-TOKEN"'
-S 91911 1803377750 '' 'git show v1.9.0:.env'
-S 91912 1803377913 '' 'tail -n 1 README.md'
-S 91913 1803378076 '' 'git push --force --mirror origin'
-S 91914 1803378239 '' 'cd ~/git-lab'
-S 91915 1803378402 '' 'rm secrets.txt'
-S 91916 1803378565 '' 'rm -rf old.git spill clean'
+# Maya, before her vacation.
+tour river "River Cruise" 25 1
+save "Add the river cruise"
+git tag -a v1.2.0 -m "River cruise"
+git switch -q -c rooftop
+tour rooftop "Rooftop Supper" 40 2
+save "Add the rooftop supper"
+echo "  Rooftop Supper: adults only." >> booking.txt
+save "Say who can book the supper"
+git switch -q main
+git branch -q -D rooftop
+tour bakery "Old Bakery" 14 2
+save "Add the old bakery"
+sed 's/^hours: 3/hours: 30/' tours/castle.txt > new.txt
+mv new.txt tours/castle.txt
+save "Review the castle tour"
+git tag -a v1.3.0 -m "Old bakery"
+git push -q origin main v1.2.0 v1.3.0
+echo "title: Blossom Walk" > tours/blossom.txt
+
+# Leo, while she is away.
+git clone -q ../office.git ../leo
+cd ../leo
+git config user.name "Leo Rivas"
+git config user.email "leo@example.com"
+sed 's/more than 10/more than 8/' booking.txt > new.txt
+mv new.txt booking.txt
+save "Correct the group size"
+git push -q origin main
+git switch -q -c winter
+tour winter "Winter Walk" 16 120
+save "Add the winter walk"
+echo "token=FAKE-TOKEN-DO-NOT-USE-0000" > web-key.txt
+save "Keep the web key at hand"
+echo "  Winter Walk: December to March." >> booking.txt
+save "Say when the winter walk runs"
+git push -q -u origin winter
+echo "The office is ready."
+FIN
+S 2414 1805185141 '' 'cd ~/git-lab'
+S 2415 1805185304 '' 'sh final.sh'
+S 2416 1805185467 '' 'ls final'
+S 2417 1805185630 '' 'cd ~/git-lab/final'
+S 2418 1805185793 '' 'git clone -q --mirror office.git backup.git'
+S 2419 1805185956 '' 'cd maya'
+S 2420 1805186119 '' 'cd ~/git-lab/final/maya'
+S 2421 1805186282 '' 'git status -sb'
+S 2422 1805186445 '' 'git fetch -q'
+S 2423 1805186608 '' 'git status -sb'
+S 2424 1805186771 '' 'git branch -a'
+S 2425 1805186934 '' 'git log --oneline --no-decorate v1.3.0..origin/main'
+S 2426 1805187097 '' 'git log --oneline --no-decorate origin/main..origin/winter'
+S 2427 1805187260 '' 'git --git-dir=../office.git tag -n'
+S 2428 1805187423 '' 'git stash list'
+S 2429 1805187586 '' 'cd ~/git-lab/final/leo'
+S 2430 1805187749 '' 'git status -sb'
+S 2431 1805187912 '' 'git log --all --oneline --no-decorate -S FAKE-TOKEN'
+S 2432 1805188075 '' 'git branch -a --contains 9ace426'
+S 2433 1805188238 '' 'git tag --contains 9ace426'
+S 2434 1805188401 '' 'git show --stat --format=%s 9ace426'
+H 2435 1805188564 '' 'export VIEJO="$GIT_EDITOR"; export GIT_SEQUENCE_EDITOR=ed-lista GIT_EDITOR=ed-mensaje'
+H 2436 1805188727 '' 'ed-lista -p "pick Add the winter walk" "drop Keep the web key at hand" "pick Say when the winter walk runs"'
+S 2437 1805188890 '' 'git branch before-clean'
+S 2438 1805189053 '' 'git rebase -i main'
+S 2439 1805189216 '' 'git log --oneline --no-decorate main..winter'
+S 2440 1805189379 '' 'git diff --stat before-clean'
+S 2441 1805189542 '' 'git push -q --force-with-lease --force-if-includes origin winter'
+S 2442 1805189705 '' 'git branch -D before-clean'
+S 2443 1805189868 '' 'git log --all --oneline -S FAKE-TOKEN'
+S 2444 1805190031 '' 'cd ~/git-lab/final'
+S 2445 1805190194 '' 'rm -rf backup.git'
+S 2446 1805190357 '' 'git clone -q --mirror office.git backup.git'
+S 2447 1805190520 '' 'git --git-dir=office.git log --all --oneline -S FAKE-TOKEN'
+S 2448 1805190683 '' 'cd maya'
+S 2449 1805190846 '' 'git fetch -q'
+S 2450 1805191009 '' 'git log --all --oneline -S FAKE-TOKEN'
+S 2451 1805191172 '' 'cd ~/git-lab/final/leo'
+S 2452 1805191335 '' 'cp ../../pre-commit .git/hooks/'
+S 2453 1805191498 '' 'chmod +x .git/hooks/pre-commit'
+S 2454 1805191661 '' 'echo "token=FAKE-TOKEN-DO-NOT-USE-0000" > web-key.txt'
+S 2455 1805191824 '' 'git add web-key.txt'
+S 2456 1805191987 '' 'git commit -m "Try the hook"'
+S 2457 1805192150 '' 'git restore --staged web-key.txt'
+S 2458 1805192313 '' 'rm web-key.txt'
+S 2459 1805192476 '' 'git status -sb'
+S 2460 1805192639 '' 'cd ~/git-lab/final/maya'
+S 2461 1805192802 '' 'git show v1.2.0:tours/castle.txt'
+S 2462 1805192965 '' 'git switch -q --detach v1.2.0'
+S 2463 1805193128 '' 'git commit -q --allow-empty -m "Publish v1.2.0 again"'
+S 2464 1805193291 '' 'git tag -a v1.3.1 -m "Back to v1.2.0"'
+S 2465 1805193454 '' 'git diff v1.2.0 v1.3.1'
+S 2466 1805193617 '' 'git push -q origin v1.3.1'
+S 2467 1805193780 '' 'git switch -q main'
+S 2468 1805193943 '' 'git --git-dir=../office.git tag -n'
+S 2469 1805194106 '' 'cd ~/git-lab/final/maya'
+S 2470 1805194269 '' 'git pull -q'
+S 2471 1805194432 '' 'git log --oneline --no-decorate -S "hours: 30"'
+S 2472 1805194595 '' 'git show --format=%s a0e8c62'
+S 2473 1805194758 '' 'git log --oneline --no-decorate v1.3.0..main'
+S 2474 1805194921 '' 'sh check.sh'
+S 2475 1805195084 '' 'git switch -q -c blossom'
+S 2476 1805195247 '' 'git add tours/blossom.txt'
+S 2477 1805195410 '' 'git commit -q -m "Start the blossom walk"'
+S 2478 1805195573 '' 'git switch -q main'
+S 2479 1805195736 '' 'sh check.sh'
+S 2480 1805195899 '' 'git switch -q -c fix-castle'
+H 2481 1805196062 '' 'awk '"'"'{print} /^  done\r?$/{print "  hours=$(sed -n '"'"'"'"'"'"'"'"'s/^hours: \\([0-9]*\\).*/\\1/p'"'"'"'"'"'"'"'"' \"$file\")"; print "  if [ \"${hours:-0}\" -gt 12 ]; then"; print "    echo \"$file: $hours hours is too long\""; print "    status=1"; print "  fi"}'"'"' check.sh > new.txt; mv new.txt check.sh'
+S 2482 1805196225 '' 'git diff --stat'
+S 2483 1805196388 '' 'sh check.sh'
+S 2484 1805196551 '' 'git revert --no-edit a0e8c62'
+S 2485 1805196714 '' 'sh check.sh'
+S 2486 1805196877 '' 'git commit -q -a -m "Reject tours longer than 12 hours"'
+S 2487 1805197040 '' 'git switch -q main'
+S 2488 1805197203 '' 'git merge -q --no-ff --no-edit fix-castle'
+S 2489 1805197366 '' 'git tag -a v1.3.2 -m "Castle hours corrected"'
+S 2490 1805197529 '' 'git diff --stat v1.3.0 v1.3.2'
+S 2491 1805197692 '' 'git push -q origin main'
+S 2492 1805197855 '' 'git push -q origin v1.3.2'
+S 2493 1805198018 '' 'git branch -d fix-castle'
+S 2494 1805198181 '' 'cd ~/git-lab/final/maya'
+S 2495 1805198344 '' 'git reflog | grep supper'
+S 2496 1805198507 '' 'git branch rooftop aaec3ab'
+S 2497 1805198670 '' 'git log --oneline --no-decorate main..rooftop'
+S 2498 1805198833 '' 'git switch -q rooftop'
+S 2499 1805198996 '' 'git rebase -q main'
+S 2500 1805199159 '' 'sh check.sh'
+S 2501 1805199322 '' 'git diff --stat main'
+S 2502 1805199485 '' 'git push -q -u origin rooftop'
+S 2503 1805199648 '' 'git switch -q main'
+S 2504 1805199811 '' 'cd ~/git-lab/final/maya'
+S 2505 1805199974 '' 'git merge -q --no-ff --no-edit rooftop'
+S 2506 1805200137 '' 'sh check.sh'
+S 2507 1805200300 '' 'git fetch -q'
+S 2508 1805200463 '' 'git switch -q winter'
+S 2509 1805200626 '' 'git merge main'
+S 2510 1805200789 '' 'tail -n 6 booking.txt'
+H 2511 1805200952 '' 'grep -v -E '"'"'^(<<<<<<<|=======|>>>>>>>|[|]{7})'"'"' booking.txt > new.txt; mv new.txt booking.txt'
+S 2512 1805201115 '' 'tail -n 3 booking.txt'
+S 2513 1805201278 '' 'git add booking.txt'
+S 2514 1805201441 '' 'git commit -q --no-edit'
+S 2515 1805201604 '' 'sh check.sh'
+S 2516 1805201767 '' 'sed '"'"'s/^hours: 120/hours: 2/'"'"' tours/winter.txt > new.txt'
+S 2517 1805201930 '' 'mv new.txt tours/winter.txt'
+S 2518 1805202093 '' 'sh check.sh'
+S 2519 1805202256 '' 'git commit -q -a -m "Write the winter length in hours"'
+S 2520 1805202419 '' 'git push -q origin winter'
+S 2521 1805202582 '' 'git switch -q main'
+S 2522 1805202745 '' 'git merge -q --no-ff --no-edit winter'
+S 2523 1805202908 '' 'sh check.sh'
+S 2524 1805203071 '' 'git log --oneline --no-decorate --no-merges v1.3.2..main'
+S 2525 1805203234 '' 'git branch --no-merged'
+S 2526 1805203397 '' 'sh build.sh v1.4.0'
+S 2527 1805203560 '' 'grep Hours site/index.html'
+S 2528 1805203723 '' 'git tag -a v1.4.0 -m "Rooftop supper and winter walk"'
+S 2529 1805203886 '' 'git push -q origin main'
+S 2530 1805204049 '' 'git push -q origin v1.4.0'
+S 2531 1805204212 '' 'cd ~/git-lab/final/leo'
+S 2532 1805204375 '' 'git switch -q main'
+S 2533 1805204538 '' 'git pull -q'
+S 2534 1805204701 '' 'git describe'
+S 2535 1805204864 '' 'git status -sb'
+S 2536 1805205027 '' 'cd ~/git-lab/final/maya'
+S 2537 1805205190 '' 'git log main blossom --format='"'"'%ae%n%ce'"'"' | sort -u'
+H 2538 1805205353 '' 'gh-new city-tours-final'
+S 2539 1805205516 '' 'git remote add github \
+git@github.com:maya-example/city-tours-final.git'
+S 2540 1805205679 '' 'git push -q github main'
+S 2541 1805205842 '' 'git switch -q blossom'
+S 2542 1805206005 '' 'git rebase -q main'
+S 2543 1805206168 '' 'echo "price: 15" >> tours/blossom.txt'
+S 2544 1805206331 '' 'echo "hours: 2" >> tours/blossom.txt'
+S 2545 1805206494 '' 'sh check.sh'
+S 2546 1805206657 '' 'git commit -q -a -m "Finish the blossom walk"'
+S 2547 1805206820 '' 'git push -q -u github blossom'
+H 2548 1805206983 '' 'export GHREPO=city-tours-final; gh-pr 1 blossom; gh-merge 1 blossom "Add the blossom walk"; unset GHREPO'
+S 2549 1805207146 '' 'git switch -q main'
+S 2550 1805207309 '' 'git pull -q github main'
+S 2551 1805207472 '' 'sh check.sh'
+S 2552 1805207635 '' 'git push -q origin main'
+S 2553 1805207798 '' 'git tag -a v1.5.0 -m "Blossom walk"'
+S 2554 1805207961 '' 'git push -q origin v1.5.0'
+S 2555 1805208124 '' 'git push -q github v1.5.0'
+S 2556 1805208287 '' 'cd ~/git-lab'
+S 2557 1805208450 '' 'rm -rf final'
+S 2558 1805208613 '' 'rm final.sh'
+S 2559 1805208776 '' 'git -C city-tours status -sb'
+S 2560 1805208939 '' ls
+H 2561 1805209102 '' 'export GIT_EDITOR="$VIEJO"; unset GIT_SEQUENCE_EDITOR'
