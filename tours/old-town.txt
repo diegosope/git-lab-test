@@ -1,3 +1,4 @@
 title: Old Town Walk
 price: 18
 hours: 2
+start: Old Square

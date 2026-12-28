@@ -2,7 +2,7 @@
 # Checks that every tour has a title, a price, and its hours.
 status=0
 for file in tours/*.txt; do
-  for field in title price hours; do
+  for field in title price hours start; do
     if ! grep -q "^$field: [[:alnum:]]" "$file"; then
       echo "$file: missing $field"
       status=1
