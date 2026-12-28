@@ -1,0 +1,16 @@
+City Tours: booking information
+
+Office
+  Phone: 555-0124
+  Open: Monday to Saturday, 9 to 18
+
+How to book
+  Call us or visit the office.
+  Market Tour: Saturdays only.
+  Groups of more than 10: book a week ahead.
+
+Payment
+  Cash or card, on the day of the tour.
+
+Cancellation
+  Free up to 24 hours before the tour.

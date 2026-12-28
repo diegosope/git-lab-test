@@ -1,0 +1,3 @@
+title: Castle and Gardens
+price: 22
+hours: 3

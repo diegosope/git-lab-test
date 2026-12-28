@@ -1,0 +1,7 @@
+# Unfinished tours
+drafts/
+
+# Files created by the operating system
+.DS_Store
+Thumbs.db
+.env
