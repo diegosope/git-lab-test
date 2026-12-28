@@ -2332,12 +2332,12 @@ S 1892 1803374979 '' 'git clone -q --bare city-tours old.git'
 S 1893 1803375142 '' 'git clone -q old.git spill'
 S 1894 1803375305 '' 'cd spill'
 S 1895 1803375468 '' 'echo "API_TOKEN=FAKE-TOKEN-DO-NOT-USE-0000" > .env'
-S 1896 1803375631 '' 'git add .'
+S 1896 1803375631 '' 'git add -f .env'
 S 1897 1803375794 '' 'git commit -q -m "Publish the prices online"'
-S 1898 1803375957 '' 'git tag -a v1.1.0 -m "Prices online"'
+S 1898 1803375957 '' 'git tag -a v1.9.0 -m "Prices online"'
 S 1899 1803376120 '' 'echo "Key: FAKE-TOKEN-DO-NOT-USE-0000" >> README.md'
 S 1900 1803376283 '' 'git commit -q -a -m "Explain the settings"'
-S 1901 1803376446 '' 'git push -q origin main v1.1.0'
+S 1901 1803376446 '' 'git push -q origin main v1.9.0'
 S 1902 1803376609 '' 'cd ..'
 S 1903 1803376772 '' 'echo "FAKE-TOKEN-DO-NOT-USE-0000==>REMOVED" > secrets.txt'
 S 1904 1803376935 '' 'git clone -q --no-local old.git clean'
@@ -2346,7 +2346,7 @@ S 1906 1803377261 '' pwd
 S 1907 1803377424 '' 'git filter-repo --sensitive-data-removal \
     --replace-text ../secrets.txt'
 S 1908 1803377587 '' 'git log --all --oneline -S "FAKE-TOKEN"'
-S 1909 1803377750 '' 'git show v1.1.0:.env'
+S 1909 1803377750 '' 'git show v1.9.0:.env'
 S 1910 1803377913 '' 'tail -n 1 README.md'
 S 1911 1803378076 '' 'git push --force --mirror origin'
 S 1912 1803378239 '' 'cd ~/git-lab'
@@ -2626,7 +2626,8 @@ S 2145 1803975215 '' 'sh ../check.sh'
 S 2146 1803975378 '' 'echo "<<<<<<< HEAD" >> booking.txt'
 S 2147 1803975541 '' 'sh ../check.sh'
 S 2148 1803975704 '' 'git restore booking.txt'
-F 2149 ../check.yml <<'FIN'
+S 2149 1803975867 '' 'cd ~/git-lab'
+F 2150 check.yml <<'FIN'
 name: Check tours
 
 on:
@@ -2646,8 +2647,7 @@ jobs:
       - name: Check every tour
         run: sh check.sh
 FIN
-S 2150 1803976030 '' 'grep -c "$(printf '"'"'\t'"'"')" ../check.yml'
-S 2151 1803976193 '' 'cd ~/git-lab'
+S 2151 1803976193 '' 'grep -c "$(printf '"'"'\t'"'"')" check.yml'
 S 2152 1803976356 '' 'git clone -q trial fresh'
 S 2153 1803976519 '' 'cd fresh'
 S 2154 1803976682 '' 'sh check.sh'
