@@ -9,22 +9,13 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
-      - name: Version from the history, one commit
-        continue-on-error: true
-        run: git log --oneline | wc -l; git tag; sh describe.sh
       - name: Version from the workflow
         run: sh build.sh "$GITHUB_REF_NAME"; tail -n 3 site/index.html
       - name: No version
         run: sh build.sh
-      - name: A secret that nobody created
+      - name: A secret
         env:
           PRICES_TOKEN: ${{ secrets.PRICES_TOKEN }}
         run: |
           echo "Length: ${#PRICES_TOKEN}"
-          (: "${PRICES_TOKEN:?is empty}") || echo "exit $?"
-      - uses: actions/checkout@v7
-        with:
-          fetch-depth: 0
-      - name: Version from the history, all of it
-        continue-on-error: true
-        run: git log --oneline | wc -l; git tag; sh describe.sh
+          echo "$PRICES_TOKEN"

@@ -15,7 +15,8 @@ mkdir -p site
     echo "<li>$title. Price: $price. Hours: $hours.</li>"
   done
   echo '</ul>'
-  echo "<p>Office: $(sed -n 's/^  Open: //p' booking.txt)</p>"
+  open=$(sed -n 's/^  Open: //p' booking.txt)
+  echo "<p>Office: $open</p>"
   echo "<p>Version: $version</p>"
 } > site/index.html
 echo "Built site/index.html, version $version."
