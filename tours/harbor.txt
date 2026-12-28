@@ -1,3 +1,4 @@
 title: Harbor by Night
 price: 20
 hours: 3
+start: Old Square

@@ -1,3 +1,4 @@
 title: Castle and Gardens
 price: 77
 hours: 3
+start: Old Square
