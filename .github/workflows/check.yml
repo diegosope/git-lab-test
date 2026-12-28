@@ -1,0 +1,21 @@
+name: Probe the build
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Version from the workflow
+        run: sh build.sh "$GITHUB_REF_NAME"; tail -n 3 site/index.html
+      - name: No version
+        run: sh build.sh
+      - name: A secret
+        env:
+          PRICES_TOKEN: ${{ secrets.PRICES_TOKEN }}
+        run: |
+          echo "Length: ${#PRICES_TOKEN}"
+          echo "$PRICES_TOKEN"
