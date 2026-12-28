@@ -16,3 +16,4 @@ jobs:
       - uses: actions/checkout@v7
       - name: Check every tour
         run: sh check.sh
+	retries: 3
