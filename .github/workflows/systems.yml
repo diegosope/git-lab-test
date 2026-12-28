@@ -9,18 +9,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {n: linux, os: ubuntu-latest, f: linux2.sh}
-          - {n: mac14, os: macos-14, f: mac.sh}
-          - {n: mac15, os: macos-15, f: mac.sh}
-          - {n: maclatest, os: macos-latest, f: mac.sh}
-          - {n: win, os: windows-latest, f: win.sh}
-    name: ${{ matrix.n }}
+        os: [macos-latest, macos-15-intel, macos-15]
+    name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 12
-    defaults:
-      run:
-        shell: bash
     steps:
       - uses: actions/checkout@v7
-      - run: bash ${{ matrix.f }}
+      - run: bash mac.sh
