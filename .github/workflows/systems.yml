@@ -5,11 +5,26 @@ on:
 permissions:
   contents: read
 jobs:
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - run: git config --system core.autocrlf || true
+      - run: git config --system --list | grep -v -i credential || true
+      - run: cat /etc/profile.d/aliases.sh || true
+      - uses: actions/checkout@v7
+      - run: sed -i 's/\r$//' *.sh ghbin/*
+      - run: python -m pip install git-filter-repo
+      - run: |
+          export RUNNER_TEMP_U=$(cygpath -u "$RUNNER_TEMP")
+          for v in win-ok win-notepad win-sin-ajuste; do bash correr.sh $v; done
   macos:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-latest, macos-15]
+        os: [macos-latest, macos-15-intel]
     name: ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     steps:
